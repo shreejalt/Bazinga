@@ -95,6 +95,8 @@ class Layout(unittest.TestCase):
     def test_top_bar_and_tabs_do_not_overlap_or_overflow(self):
         self.assertIn(".ed-top-left, .ed-top-right { display: flex; align-items: center; gap: 6px; flex: none; }", self.css)
         self.assertIn(".ed-top { overflow-x: auto;", self.narrow)
+        phone = self.css[self.css.index("@media (max-width: 720px)"):]
+        self.assertIn(".ed-top .back span, .ed-top .sep { display: none; }", phone)
         self.assertRegex(self.css, r"\.tabs \{[^}]*overflow-x: auto")
         self.assertIn("height: 100dvh", self.css)
 

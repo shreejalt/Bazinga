@@ -45,11 +45,17 @@ const OVERLAY = `
     "#__clip_step{position:fixed;left:50%;bottom:22px;transform:translate(-50%,8px);z-index:2147483646;" +
     "pointer-events:none;background:#0F52BA;color:#FBF7EC;font:700 17px/1.2 'Courier Prime','Courier New',monospace;" +
     "letter-spacing:.01em;padding:9px 18px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(15,82,186,.35);" +
-    "opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap}" +
+    "opacity:0;transition:bottom .2s ease,opacity .25s,transform .25s;white-space:nowrap}" +
     "#__clip_step.on{opacity:1;transform:translate(-50%,0)}";
   const ARROW = '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">' +
     '<path d="M2 2 L2 23 L7.4 17.8 L11.2 26.2 L14.6 24.7 L10.9 16.5 L18.4 16.5 Z" fill="#111" stroke="#fff" ' +
     'stroke-width="2" stroke-linejoin="round"/></svg>';
+  const liftStep = () => {
+    const t = document.getElementById("__clip_step"), toasts = document.getElementById("toasts");
+    if (!t) return;
+    const h = toasts && toasts.children.length ? toasts.getBoundingClientRect().height : 0;
+    t.style.bottom = (h > 4 ? Math.round(34 + h) : 22) + "px";
+  };
   const make = () => {
     if (document.getElementById("__clip_cursor") || !document.body) return;
     const s = document.createElement("style"); s.textContent = CSS; document.head.appendChild(s);
@@ -60,6 +66,8 @@ const OVERLAY = `
     document.body.append(b, r, c, t);
     const at = window.__clip_at || [-60, -60];
     c.style.left = (at[0] - 2) + "px"; c.style.top = (at[1] - 2) + "px";
+    new MutationObserver(liftStep).observe(document.body, { childList: true, subtree: true, attributes: true });
+    liftStep();
   };
   window.__clip_set = (x, y, state) => {
     make();

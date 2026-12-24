@@ -1,5 +1,12 @@
 {% extends "base.html" %}
 {#- Share previews (Open Graph and Twitter cards) use Bazinga's social card. -#}
+{% block htmltitle %}
+  {%- if page and page.is_homepage -%}
+  <title>{{ config.site_name }} — Your work, your writing, your website.</title>
+  {%- else -%}
+  {{ super() }}
+  {%- endif -%}
+{% endblock %}
 {% block extrahead %}
   {%- set card = config.site_url ~ "assets/brand/social-card.png" -%}
   {%- set title = (page.title ~ " - " ~ config.site_name) if page and page.title and not page.is_homepage else config.site_name -%}

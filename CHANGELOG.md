@@ -5,6 +5,12 @@ pull the new version in.
 
 ## 2026-10-23
 
+- **End-to-end polish:** `python -m bazinga build` now keeps `Elsewhere` entries in `wiki/index.md`, matching
+  `wiki index` (so a first build no longer modifies `wiki/index.md`); CV tags that no page uses yet are shown as plain
+  labels instead of broken `/topics/…` links, and the CV header no longer leaves a trailing dot or `·`; posts keep a
+  plain-text `Series:` line when `features.series` is off; an orphaned rule fragment in `site.css` that hid `.mono` is
+  removed; callout titles in Ask passages end with a colon instead of running into the next sentence; `tangent_plane`
+  names its `x` and `y` sliders; and the Editor's Publish button fits on a 390-px phone screen.
 - **Theme settings that did nothing now work or are gone.** `theme.width` sets the reading column (480-1200 px;
   leave it out for the theme's own, about 780) and `theme.font_ui` sets the typewriter face of the rail, labels and
   reads, while `theme.font_code` now sets only code. `theme.mode` (the theme is light only) and `home.show` were never

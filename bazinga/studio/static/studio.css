@@ -663,8 +663,13 @@ textarea.input { resize: vertical; line-height: 1.5; }
   .write-col { padding: 28px 20px 40vh; }
   .title-input { font-size: 32px; }
   .ed-top .save-state { display: none; }
-  .ed-top { overflow-x: auto; scrollbar-width: none; }   /* on a phone the buttons scroll inside the bar, not the page */
+  .ed-top { padding: 0 8px; gap: 6px; overflow-x: auto; scrollbar-width: none; }   /* on a phone the buttons fit and scroll inside the bar, not the page */
   .ed-top::-webkit-scrollbar { display: none; }
+  .ed-top-left, .ed-top-right { gap: 3px; }
+  .ed-top .back span, .ed-top .sep { display: none; }
+  .ed-top .back, .ed-top .btn.ghost { padding: 0 7px; border-color: transparent; }
+  .ed-top .icon-btn { width: 30px; height: 30px; }
+  .ed-top .btn.primary { padding: 0 11px; height: 32px; font-size: 13px; }
   .form-row, .form-grid { grid-template-columns: minmax(0, 1fr); }
   .form-grid .span2 { grid-column: auto; }
 }

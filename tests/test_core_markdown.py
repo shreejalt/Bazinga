@@ -101,9 +101,11 @@ class SectionText(unittest.TestCase):
     """Docs audit: a callout's title and its first line ran together in the passages ("at onceHow")."""
 
     def test_blocks_are_spaced(self):
-        _, r = render_text("## Temperature\n\n> [!KEY] Two things at once\n> How confident it looks.\n\n- one\n- two\n")
+        _, r = render_text("## Temperature\n\n> [!KEY] Two things at once\n> How confident it looks.\n\n"
+                           "> [!NOTE] Ready?\n> Yes.\n\n- one\n- two\n")
         text = next(s["text"] for s in r.sections if s["title"] == "Temperature")
-        self.assertIn("at once How confident", text)
+        self.assertIn("at once: How confident", text)
+        self.assertIn("Ready? Yes.", text)                  # existing end punctuation is not doubled
         self.assertIn("one two", text)
         _, r = render_text("## A\n\nThe **bold**, and a word*s*, `code`.\n")      # inline stays joined
         self.assertIn("The bold, and a words, code.", next(s["text"] for s in r.sections if s["title"] == "A"))

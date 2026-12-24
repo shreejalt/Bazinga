@@ -24,7 +24,7 @@
     <div>
       <div>{{ kind_list_label }}, {{ site.name }}</div>
       {% if explains %}<div>Explains: {% for e in explains %}<a href="{{ link(e.url) }}">{{ e.title }}</a> ({{ e.authors }}, {{ e.year }}){% if not loop.last %}; {% endif %}{% endfor %}</div>{% endif %}
-      {% if series_info %}<div>Series: <a href="{{ link(series_info.url) }}">{{ series_info.name }}</a>, part {{ series_info.part }} of {{ series_info.n }}</div>{% endif %}
+      {% if series_info %}<div>Series: {% if features.series %}<a href="{{ link(series_info.url) }}">{{ series_info.name }}</a>{% else %}{{ series_info.name }}{% endif %}, part {{ series_info.part }} of {{ series_info.n }}</div>{% endif %}
       <div>Tags: {% for t in page_topics %}<a href="{{ base }}/topics/{{ t.slug }}/" data-tag="{{ t.slug }}">{{ t.label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</div>
       {% if builds_on %}<div>Builds on: {% for b in builds_on %}<a data-x="{{ b.id }}" href="{{ link(b.url) }}">{{ b.title }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</div>{% endif %}
       {% if meta.first_published %}<div>First published: {{ meta.first_published }}</div>{% endif %}

@@ -54,7 +54,9 @@ class ExampleTheme(unittest.TestCase):
         self.assertEqual(cv.count('<li class="jobrow">'), 3)
         self.assertIn('id="skills"', cv)
         self.assertIn('href="/projects/bazinga/"', cv)                           # a role's page and open source
-        self.assertIn('href="/topics/computer-vision/"', cv)
+        self.assertIn('href="/topics/training/"', cv)                            # a topic with pages links to its hub
+        self.assertIn('<span class="tag">Computer vision</span>', cv)            # a topic no page uses is a plain label
+        self.assertNotIn('href="/topics/computer-vision/"', cv)
         self.assertIn('aria-current="true">CV</a>', cv)
 
     def test_memo_layout_of_a_read(self):
@@ -120,18 +122,36 @@ class ThemeRules(unittest.TestCase):
                           "nav:\n  - {label: Home, href: /}\n  - {label: Writing, href: /posts/}\n"
                           "  - {label: Series, href: /series/}\n  - {label: Explore, href: /explore/}\n"
                           "  - {label: Ask, href: /ask/}\n")
-        root = make_site({"posts/a": post("Alpha"), "posts/b": post("Beta", builds_on="[post:a]")}, site_yml=yml)
+        root = make_site({"posts/a": post("Alpha", series='{name: "Intro", part: 1}'),
+                          "posts/b": post("Beta", builds_on="[post:a]")}, site_yml=yml)
         try:
             cfg = config.load(root)
             build.build(cfg, quiet=True)
             pages = [f for f in cfg.out_dir.rglob("*.html")]
             self.assertTrue(pages)
+            self.assertIn("Series: Intro, part 1 of 1", (cfg.out_dir / "posts" / "a" / "index.html").read_text())
             for f in pages:
                 html = f.read_text(encoding="utf-8")
                 for href in ("/ask/", "/explore/", "/series/"):
                     with self.subTest(page=str(f.relative_to(cfg.out_dir)), href=href):
                         self.assertNotRegex(html, r'href="[^"]*%s' % re.escape(href))
                 self.assertNotIn("Ask the map", html)
+        finally:
+            cleanup(root)
+
+    def test_cv_header_punctuation_and_empty_links(self):
+        from test_core_support import SITE_YML
+        yml = SITE_YML + 'home:\n  role: "Engineer"\n  employer: "Analytical Engines Ltd."\n'
+        root = make_site({"posts/a": post("A")}, site_yml=yml)
+        try:
+            (root / "content" / "cv.yml").write_text("contact:\n  email: ada@example.com\n  links: []\n"
+                                                     "experience: []\neducation: []\n")
+            cfg = config.load(root)
+            build.build(cfg, quiet=True)
+            cv = (cfg.out_dir / "cv" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("Engineer at Analytical Engines Ltd. ada@example.com</p>", cv)
+            self.assertNotIn("Ltd..", cv)
+            self.assertNotIn("ada@example.com ·", cv)
         finally:
             cleanup(root)
 
@@ -172,9 +192,19 @@ class Stylesheet(unittest.TestCase):
         import re
         css = (Path(__file__).resolve().parent.parent / "bazinga/theme/assets/css/site.css").read_text(encoding="utf-8")
         self.assertIn(":focus-visible{outline:2px solid var(--blue)", css)
+        self.assertIn("pre,code,.mono{font-family:var(--mono)}", css)
         self.assertNotRegex(css, r"\.rail[^{]*:focus-visible\s*\{[^}]*outline-color")
         first = css.split("/* ---------- man-page sections", 1)[0]
         self.assertNotIn("var(--on-dark)", first.split(".rail{", 1)[1])   # dead dark-rail colours are gone
+        # every stylesheet in bazinga/ has balanced braces (an orphan `}` swallows the next selector)
+        for cf in (Path(__file__).resolve().parent.parent / "bazinga").rglob("*.css"):
+            clean = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', '""',
+                           re.sub(r"/\*.*?\*/", "", cf.read_text(encoding="utf-8"), flags=re.S))
+            depth = 0
+            for ch in clean:
+                depth += (ch == "{") - (ch == "}")
+                self.assertGreaterEqual(depth, 0, f"unmatched '}}' in {cf.name}")
+            self.assertEqual(depth, 0, f"unclosed '{{' in {cf.name}")
 
 
 class TouchScreens(unittest.TestCase):

@@ -11,7 +11,7 @@ export default async function (page, h) {
   const svg = fig.locator("svg.fig-plot:not(.narrow) >> visible=true").first();
   await h.offCamera(async () => {
     const r = await svg.evaluate((el) => { const b = el.getBoundingClientRect(); return [b.top, b.height]; });
-    await page.evaluate(([t, hgt]) => window.scrollBy(0, t - (800 - hgt) / 2 + 40), r);
+    await page.evaluate(([t, hgt]) => window.scrollBy(0, t - (800 - hgt) / 2 + 50), r);
     await page.waitForTimeout(400);
     const b = await svg.boundingBox();
     // a tiny drag loads the figure's code in the browser before filming

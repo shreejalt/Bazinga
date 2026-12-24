@@ -238,7 +238,8 @@ open_source:
 
 Per role:
 
-- `tags` are topic slugs from `content/topics.yml`; they link to the topic pages.
+- `tags` are topic slugs from `content/topics.yml`; they link to the topic pages when at least one page uses that
+  topic, and show as plain labels otherwise.
 - `pages` are ids of pages on your site about that work.
 - `used` lists the tools and methods the role's lines name.
 - `link` is one more page or address for the role, as `{label, url}`.
@@ -360,8 +361,8 @@ If you only want a portfolio, turn the blog parts off. Their pages, menu items, 
     - delete the "Elsewhere on this site" line under `home: contact: elsewhere:`;
     - delete `pages:` entries in `site.yml` and `pages:` / `page:` entries in `content/cv.yml` (including
       `open_source`) that name pages you deleted;
-    - in `content/cv.yml`, keep only `tags:` that one of your projects also uses, or delete the `tags:` lines (each
-      tag links to its topic page, and a topic that no page uses has no page);
+    - in `content/cv.yml`, any `tags:` that no project uses are shown as plain labels rather than links (keep or trim
+      them as you like);
     - rewrite `home: tagline:`, `lead:` and `title:`, `site: description:` and `home: contact: links_text:` so they
       describe your work, not posts.
 6. Run `python -m bazinga build`. If a page id still names a deleted page, the build stops at the first one and

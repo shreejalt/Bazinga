@@ -7,7 +7,7 @@
 <section class="sec" id="top">
   <p class="kicker">Curriculum vitae</p>
   <h1 class="pagetitle">{{ author }}</h1>
-  <p class="lead-s">{% if home.role %}{{ home.role }}{% if home.employer %} at {{ home.employer }}{% endif %}. {% endif %}{% if cv.contact.email %}{{ cv.contact.email }} · {% endif %}{% for l in cv.contact.links or [] %}<a href="{{ link(l.url) }}">{{ l.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  <p class="lead-s">{% if home.role %}{% set role_line = home.role ~ (' at ' ~ home.employer if home.employer else '') %}{{ role_line.rstrip('.') }}. {% endif %}{% if cv.contact.email %}{{ cv.contact.email }}{% if cv.contact.links %} · {% endif %}{% endif %}{% for l in cv.contact.links or [] %}<a href="{{ link(l.url) }}">{{ l.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
   <div class="facts" style="margin-top:18px;max-width:640px">
     <div><div class="k">Experience</div><div class="v">{{ cv.experience|length }} role{{ '' if cv.experience|length == 1 else 's' }}</div></div>
     {% if cv.patents %}<div><div class="k">Patents</div><div class="v">{{ cv.patents|length }}</div></div>{% endif %}
@@ -28,7 +28,7 @@
         <ul>{% for p in j.points or [] %}<li>{{ p }}</li>{% endfor %}</ul>
         {% if j.used %}<p class="used"><span class="k">Used</span> {{ j.used|join(" · ") }}</p>{% endif %}
         {% if j.tags or j.pages or j.link %}<p class="tags">
-          {% for t in j.tags %}<a class="tag" href="{{ base }}/topics/{{ t }}/" data-tag="{{ t }}">{{ topic(t).label }}</a>{% endfor %}
+          {% for t in j.tags %}{% if (tag_counts or {}).get(t) %}<a class="tag" href="{{ base }}/topics/{{ t }}/" data-tag="{{ t }}">{{ topic(t).label }}</a>{% else %}<span class="tag">{{ topic(t).label }}</span>{% endif %}{% endfor %}
           {% for pid in j.pages %}{% set n = node(pid) %}<a class="tag page" data-x="{{ pid }}" href="{{ link(n.url) }}">↳ {{ n.title }}</a>{% endfor %}
           {% if j.link %}<a class="tag page" href="{{ link(j.link.url) }}">↳ {{ j.link.label }}</a>{% endif %}
         </p>{% endif %}

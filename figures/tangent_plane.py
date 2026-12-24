@@ -14,8 +14,8 @@ CAPTION = ("Drag the point P over the surface; the flat sheet touches the surfac
 REQUIRES = []
 
 CONTROLS = [
-    {"name": "a", "kind": "slider", "label": "Curvature across, a", "min": -1, "max": 1, "step": 0.05, "value": 0.6},
-    {"name": "b", "kind": "slider", "label": "Curvature along, b", "min": -1, "max": 1, "step": 0.05, "value": 0.3},
+    {"name": "a", "kind": "slider", "label": "Curvature along x, a", "min": -1, "max": 1, "step": 0.05, "value": 0.6},
+    {"name": "b", "kind": "slider", "label": "Curvature along y, b", "min": -1, "max": 1, "step": 0.05, "value": 0.3},
     {"name": "p", "kind": "pad", "label": "P (x, y)", "min": [-1.8, -1.8], "max": [1.8, 1.8], "value": [0.9, -0.6]},
     {"name": "view", "kind": "orbit", "value": [28, 28]},
 ]

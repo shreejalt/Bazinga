@@ -40,7 +40,8 @@ Open http://127.0.0.1:8000. You see the example site, and it rebuilds whenever y
 5. **`content/projects/`:** one file per project (title, summary, `type`, `stack`, `github`, then a few paragraphs).
 
 Only want a portfolio? Delete the example posts in `content/reads/`, `content/papers/` and `content/elsewhere/`, keep
-the `projects` kind in `site.yml`, trim `nav:` to Home, Projects and CV, and set
+the `projects` kind in `site.yml`, trim `nav:` to Home, Projects and CV, remove the `/reads/`, `/papers/` and
+`/elsewhere/` links in `home.about` and `home.contact.elsewhere`, and set
 `features: {ask: false, explore: false, series: false, feed: false, llms_txt: true, credit: true}`. The build tells you if anything still points at
 a page you removed. The tests keep passing: they build their own copy of the example site
 (`tests/fixtures/example-site/`), not your pages, so your host's deploy (which runs them first) is not affected.

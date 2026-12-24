@@ -629,6 +629,10 @@ def _block_text(el) -> str:
             walk(c)
             if c.tail:
                 out.append(c.tail)
+        if isinstance(e.tag, str) and "callout-title" in (e.get("class") or "").split():
+            last = "".join(out).rstrip()
+            if last and last[-1] not in ".!?:;":
+                out.append(":")
         if block:
             out.append(" ")
     walk(el)

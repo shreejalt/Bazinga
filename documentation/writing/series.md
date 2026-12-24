@@ -138,8 +138,8 @@ Read the proposal first. Models make mistakes, and this text will appear on your
 
 `series: false` under `features:` in `site.yml` leaves out the `/series/` pages and the Series item in the menu
 (even if `nav:` still lists it). Posts that still have a `series:` line keep their list of parts, and the "Series:"
-link at the top then leads nowhere. So when you turn series off, also remove the `series:` lines from your posts.
-See [Configuration](../reference/configuration.md#features).
+line at the top becomes plain text instead of a link. Remove the `series:` lines from your posts as well if you also
+want to hide the list of parts. See [Configuration](../reference/configuration.md#features).
 
 ## What's next
 

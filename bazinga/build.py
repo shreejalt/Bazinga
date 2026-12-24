@@ -746,7 +746,7 @@ class Builder:
         ctx = self.base_context("/cv/", "CV" + (f" — {cfg['site']['author']}, {role.lower()}" if role else ""), desc,
                                 here="/cv/")
         ctx["page_title"] = fit_title(f"CV — {cfg['site']['author']}" + (f", {role.lower()}" if role else ""), "")
-        ctx.update({"cv": cv, "repos": repos, "topics_map": self.topics})
+        ctx.update({"cv": cv, "repos": repos, "topics_map": self.topics, "tag_counts": self.tag_counts})
         self.write("/cv/", "cv.html", ctx)
 
     def series_list(self) -> list:
@@ -961,7 +961,7 @@ class Builder:
         wmod.write_site_files(self.cfg, local, {i: r for i, r in self.rendered.items() if i in {p.id for p in local}},
                               self.graph, self.out)
         if not self.drafts and self.strict:
-            wmod.write_repo_wiki(self.cfg, local, self.graph)
+            wmod.write_repo_wiki(self.cfg, self.pages, self.graph)
 
     def write_seo(self) -> None:
         cfg = self.cfg

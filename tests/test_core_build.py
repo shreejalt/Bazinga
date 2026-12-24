@@ -308,6 +308,18 @@ class ExampleSite(unittest.TestCase):
             welcome = (out / "reads" / "welcome" / "index.html").read_text()
             self.assertGreater(welcome.count("<math"), 5)
             self.assertIn('class="callout callout-key"', welcome)
+            # build and `wiki index` agree on wiki/index.md (all 14 public pages, external entries included)
+            from bazinga import llm
+            import io
+            from contextlib import redirect_stdout
+            built_wiki = (tmp / "wiki" / "index.md").read_text(encoding="utf-8")
+            self.assertIn("14 pages.", built_wiki)
+            self.assertIn("## Elsewhere", built_wiki)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                self.assertEqual(llm.cli(["index"], cfg), 0)
+            self.assertIn("unchanged", buf.getvalue())
+            self.assertEqual((tmp / "wiki" / "index.md").read_text(encoding="utf-8"), built_wiki)
             self.assertIn('id="papers"', welcome)
             self.assertNotIn("embed-error", welcome)
             self.assertNotIn("math-error", welcome)
