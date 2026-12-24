@@ -7,7 +7,7 @@ On this page you will:
 
 - see what Ask does with no setup at all;
 - run the wiki commands that need no model, and read their real output;
-- connect a language model (OpenRouter, OpenAI, or one on your own computer);
+- connect a language model (OpenRouter, Anthropic / Claude, OpenAI, Gemini, or one on your own computer);
 - turn on written answers, and learn their limits;
 - use the model's suggestions safely: it proposes, you decide;
 - point an AI coding agent at your site's rules (`AGENTS.md`).
@@ -125,7 +125,7 @@ python -m bazinga wiki query "what does the temperature do to the softmax"
 What you should see: the short answer, then the sections it came from, each listed once.
 
 ```text
-In the next part the softmax runs over words instead of classes, and its temperature is fixed at \sqrt{d}. Temperature controls two things at once How confident the probabilities look, measured by the entropy, and how much gradient can flow back through the softmax.
+In the next part the softmax runs over words instead of classes, and its temperature is fixed at \sqrt{d}. Temperature controls two things at once: How confident the probabilities look, measured by the entropy, and how much gradient can flow back through the softmax.
 
 - Softmax, Temperature and Entropy — How the softmax learns: /reads/softmax-and-temperature/#how-the-softmax-learns
 - Softmax, Temperature and Entropy — introduction: /reads/softmax-and-temperature/
@@ -189,8 +189,10 @@ Some common `base_url` values:
 
 | Service | `base_url` | Model names look like | Tested for this page |
 |---|---|---|---|
-| OpenRouter | `https://openrouter.ai/api/v1` | `google/gemma-4-26b-a4b-it:free`, `openai/gpt-4o-mini` | yes |
+| OpenRouter | `https://openrouter.ai/api/v1` | `google/gemma-4-26b-a4b-it:free`, `anthropic/claude-sonnet-4-5`, `openai/gpt-4o-mini` | yes |
+| Anthropic (Claude) | `https://api.anthropic.com/v1` | `claude-sonnet-4-5`, `claude-haiku-4-5` | no |
 | OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` | no |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-2.5-flash` | no |
 | Ollama, on your computer | `http://localhost:11434/v1` | `llama3.1` (whatever you pulled) | no |
 | LM Studio, on your computer | `http://localhost:1234/v1` | the model id LM Studio shows | no |
 

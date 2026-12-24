@@ -232,7 +232,7 @@ provider is in [Ask and the wiki](../ask-and-wiki.md#connect-a-model).
 
 | Key | What it does | Default | Accepts |
 |---|---|---|---|
-| `llm.base_url` | The address of the model's API. | `"https://openrouter.ai/api/v1"` | any OpenAI-compatible address (one that accepts the same requests as OpenAI's API; most services and Ollama do), such as `http://localhost:11434/v1` for Ollama |
+| `llm.base_url` | The address of the model's API. | `"https://openrouter.ai/api/v1"` | any OpenAI-compatible address (one that accepts the same requests as OpenAI's API; OpenRouter, Anthropic's `https://api.anthropic.com/v1`, OpenAI, Google Gemini and Ollama all do), such as `http://localhost:11434/v1` for Ollama |
 | `llm.model` | The model's name. | `""` (no model) | text; several names separated by commas are tried in turn |
 | `llm.key_env` | The name of the environment variable that holds the key. | `"LLM_API_KEY"` | a variable name |
 

@@ -233,7 +233,7 @@ Every build also writes these, without any setup:
 Readers ask a question on any page and get an answer from your own pages, worked out in their browser.
 
 A language model is optional. To use one, set `llm:` in `site.yml` and put the key in `.env.local`, which is never
-committed. Any OpenAI-compatible service works, including a local one through Ollama. You then get two extras:
+committed. Any OpenAI-compatible service works (OpenRouter, Anthropic / Claude, OpenAI, Gemini, or a local model through Ollama). You then get two extras:
 
 - **Ask** can also give a written answer, through `api/ask.py` on Vercel.
 - `python -m bazinga wiki ingest|lint|highlights` suggests links, topics and summaries. The suggestions are written

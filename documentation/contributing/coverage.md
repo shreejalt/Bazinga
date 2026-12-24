@@ -167,7 +167,7 @@ Bazinga, add a row here and a section where it belongs.
 |---|---|
 | Ask in the browser (page and floating button) | [ask-and-wiki › what-ask-does-with-no-setup](../ask-and-wiki.md#what-ask-does-with-no-setup) |
 | `wiki/index.md`, `wiki/log.md`, `passages.json`, `graph.json` | [ask-and-wiki › what-the-build-writes-for-the-wiki](../ask-and-wiki.md#what-the-build-writes-for-the-wiki) |
-| Connecting a model: OpenRouter, OpenAI, Ollama, LM Studio | [ask-and-wiki › 1-name-the-service-and-the-model-in-siteyml](../ask-and-wiki.md#1-name-the-service-and-the-model-in-siteyml) |
+| Connecting a model: OpenRouter, Anthropic (Claude), OpenAI, Gemini, Ollama, LM Studio | [ask-and-wiki › 1-name-the-service-and-the-model-in-siteyml](../ask-and-wiki.md#1-name-the-service-and-the-model-in-siteyml) |
 | `.env.local` (never committed) | [ask-and-wiki › 2-put-the-key-in-envlocal](../ask-and-wiki.md#2-put-the-key-in-envlocal) |
 | `proposals/`: review and accept | [ask-and-wiki › suggestions-the-model-proposes-you-decide](../ask-and-wiki.md#suggestions-the-model-proposes-you-decide) |
 | Written answers (`api/ask.py`, the local `/api/ask/`) | [ask-and-wiki › written-answers-for-your-readers](../ask-and-wiki.md#written-answers-for-your-readers) |

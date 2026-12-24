@@ -85,7 +85,7 @@ All explained in [Ask and the wiki](ask-and-wiki.md).
 |---|---|
 | [Wiki files](ask-and-wiki.md#what-the-build-writes-for-the-wiki) | `wiki/index.md` (the catalog) and `wiki/log.md` (the log), written for you |
 | [Wiki commands](ask-and-wiki.md#the-wiki-commands) | `index`, `query`, `lint` and `log` without a model; `ingest`, `highlights`, `describe`, `equation`, `figure` with one |
-| [Any model](ask-and-wiki.md#connect-a-model) | OpenRouter, OpenAI, or a model on your own computer |
+| [Any model](ask-and-wiki.md#connect-a-model) | OpenRouter, Anthropic (Claude), OpenAI, Gemini, or a model on your own computer |
 | [Proposals](ask-and-wiki.md#suggestions-the-model-proposes-you-decide) | a model only suggests; you accept or reject in `proposals/` |
 | [AI coding agents](ask-and-wiki.md#working-with-ai-coding-agents) | `AGENTS.md` tells an agent how the site works |
 
