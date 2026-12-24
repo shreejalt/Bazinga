@@ -4,4 +4,4 @@ Run it as ``python -m bazinga <command>`` from a site folder (one with ``site.ym
 See ``python -m bazinga --help`` and docs/DESIGN.md.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
